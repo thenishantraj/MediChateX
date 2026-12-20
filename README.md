@@ -1,95 +1,65 @@
-# MediChateX
-## AI-Powered Personalized Medicine Recommendation System
+<div align="center">
 
-The **MediChateX** is a full-stack application designed to manage **medicine prescriptions**, **patient data**, and **ML-powered predictions**. It consists of:
-- A **Flask backend** for handling API requests, integrating machine learning models, and managing patient data.
-- A **React.js frontend** for the web, providing a user-friendly interface to interact with the backend.
-- A **React Native mobile app** that allows users to access the platform from their mobile devices.
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=0D9488&center=true&vCenter=true&width=780&lines=MediChateX+%E2%80%94+AI+Healthcare+Assistant;Smart+Symptom+Triage+%2B+Lab+Report+Decoder;GenAI+Clinical+Workspace+%E2%80%A2+Drug+Interaction+Guard" alt="MediChateX Typing Banner" />
 
-## Table of Contents
+# 🩺 MediChateX
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Backend](#backend)
-- [Frontend](#frontend)
-- [Mobile App](#mobile-app)
-- [Docker Setup](#docker-setup)
-- [How to Run](#how-to-run)
-- [License](#license)
+**An AI-Powered Clinical Triage, Medical Report & Prescription Explainer, Drug Interaction Checker, and Conversational Health Companion powered by Large Language Models (LLM) and GenAI.**
 
-## Features
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Clinical%20SaaS-0D9488?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![GenAI](https://img.shields.io/badge/GenAI-LLM%20Engine-10B981?style=for-the-badge)](https://github.com/thenishantraj/MediChateX)
+[![Status](https://img.shields.io/badge/Status-Production%20Ready-14B8A6?style=for-the-badge)](https://github.com/thenishantraj/MediChateX)
 
-- **Patient Management**: Add, update, and view patient records.
-- **Medicine Prediction**: Use machine learning to recommend medication based on the patient’s data.
-- **Multi-platform Support**: Accessible via a web app (React.js) and mobile app (React Native).
-- **User Authentication**: Login and Signup functionality for both web and mobile users.
+</div>
 
-## Tech Stack
+---
 
-- **Backend**: Flask, Python, SQLite, Machine Learning (e.g., Scikit-Learn)
-- **Frontend**: React.js, JavaScript, HTML, CSS
-- **Mobile App**: React Native, JavaScript
-- **Database**: SQLite
-- **Containerization**: Docker, Docker Compose
+## 🌟 Vision & Clinical Capabilities
 
-## Backend
+Medical reports, prescriptions, and symptom research can be overwhelming for patients and caregivers. **MediChateX** brings clarity and clinical safety together in one adaptive workspace:
 
-The backend is built using **Flask**, a lightweight Python framework. It includes an **API** for managing patient data, user authentication, and medicine predictions, powered by a machine learning model.
+- **Symptom Checker & Smart Triage:** Real-time severity grading (`Low`, `Moderate`, `High`, `Emergency Warning`) with possible causes, safe home-care guidance, and doctor red-flag alerts.
+- **Medical Report & Prescription Analyzer:** Parses uploaded PDF, Image, or text reports to highlight Normal vs. Abnormal values in clear English and simple Hindi.
+- **Medicine Info & Interaction Checker:** Checks common uses, dosage basics, side effects, precautions, and multi-drug interaction warnings.
+- **In-Built Medical ChatBot:** Multi-turn GenAI clinical conversation with starter prompts, context retention, and safety disclaimers.
+- **1-Click Health Report Export:** Downloads a consolidated clinical summary in PDF or Markdown format.
 
-### Setup
+---
 
-1. Clone the repository:
-   ```bash
-   git clone <repo_url>
-   cd medicine-app/backend
+## 🧩 Clinical Modules
 
-- **app.py**: This is the main Flask application file that handles API requests. It includes routes for user authentication, managing patient records, and recommending medicines using the trained ML model.
-  
-- **train_model.py**: This script trains the machine learning model using patient data and saves it as `medicine_model.pkl`. The model predicts recommended medicines based on user input.
+| Module | Core Function | Safety & Output |
+| :--- | :--- | :--- |
+| 🩺 **Symptom Triage** | Age/gender/duration-aware symptom evaluation | Emergency keyword guard + 4-tier severity badge |
+| 📄 **Report & Rx Decoder** | Multimodal PDF, Image & text extraction | Structured Normal vs. Abnormal table + next steps |
+| 💊 **Interaction Guard** | Pharmacology lookup + pairwise rule engine | High/Moderate/Low drug interaction alerts |
+| 💬 **Medical ChatBot** | Multi-turn GenAI Q&A in English or Hindi | Starter prompts + offline clinical fallback |
+| 📥 **Health Export** | ReportLab PDF & Markdown compiler | Shareable personal health briefing |
 
-- **medicine_model.pkl**: The trained machine learning model. It is used by the backend to make predictions on the user's data and recommend relevant medicines.
+---
 
-- **label_encoder.pkl**: The label encoder is used to convert categorical data (e.g., symptoms or conditions) into numerical data that the machine learning model can understand.
+## 🔄 Clinical Intelligence Pipeline
 
-- **patients.db**: An SQLite database that stores patient records, including personal details and medical history. This data is used by the backend to make more personalized recommendations.
+```mermaid
+flowchart LR
+    U[Patient Input: Symptoms / PDF / Image / Meds] --> G[Safety Guard & Input Parser]
+    G --> LLM[GenAI Large Language Model + Offline Rules]
+    LLM --> T[Symptom Triage & Red-Flag Alerts]
+    LLM --> R[Lab Report & Rx Decoder]
+    LLM --> D[Drug Interaction Checker]
+    LLM --> C[Multi-Turn Medical ChatBot]
+    T & R & D & C --> E[1-Click PDF & Markdown Health Export]
+```
 
-- **requirements.txt**: This file contains all the Python dependencies required for the backend, including Flask, Scikit-learn, and SQLite.
+---
 
-- **README.md** (Backend): The documentation for the backend, explaining how to set up, run, and interact with the backend.
+<div align="center">
 
-## Frontend
+### 👨‍💻 Developed By **Nishant Raj**
 
-The frontend is a **React.js** web application that provides a user-friendly interface for interacting with the backend API. It is designed to manage patient records, perform user authentication, and display the recommended medicines.
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Nishant%20Raj-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/thenishantraj)
+[![GitHub](https://img.shields.io/badge/GitHub-thenishantraj-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/thenishantraj)
+[![Email](https://img.shields.io/badge/Email-nishantraj6581%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nishantraj6581@gmail.com)
 
-### Directory Structure
-
-- **public/**: This folder contains static assets like `index.html`, logos, and other images required for the frontend.
-
-- **src/**: This folder contains the source code for the React application.
-
-  - **components/**: This subfolder contains reusable React components that make up different pages and sections of the application.
-    - **Login.js**: The component responsible for the login page where users can authenticate.
-    - **Signup.js**: The component responsible for the signup page where new users can register.
-    - **Navbar.js**: The component that defines the navigation bar used across the app.
-    - **Home.js**: The main page where users can input their symptoms to get medicine recommendations.
-    - **Results.js**: This page displays the recommended medicines based on the user's input.
-
-  - **App.js**: This is the root component that serves as the main container for the application.
-
-  - **App.css**: The CSS file responsible for styling the React app.
-
-  - **index.js**: The entry point of the React app, where it connects to the DOM and renders the app.
-
-- **package.json**: This file lists the Node.js dependencies required for the frontend, such as React and React Router.
-
-- **README.md** (Frontend): Documentation for setting up and running the React.js frontend.
-
-### Setup
-
-1. Navigate to the `frontend` directory:
-   ```bash
-   cd frontend
-
-
-This markdown structure includes all relevant information, proper code formatting, and clear steps for setting up the project. It will display well in the `README.md` file when rendered on platforms like GitHub.
-
+</div>

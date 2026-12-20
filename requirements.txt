@@ -1,0 +1,6 @@
+streamlit
+google-genai
+pypdf
+Pillow
+pandas
+reportlab
