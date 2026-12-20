@@ -30,12 +30,15 @@ for _k, _v in _DEFAULTS.items():
 
 st.markdown(get_clinical_css(st.session_state.ui_theme), unsafe_allow_html=True)
 
-llm_client = get_llm_client()
-
-if st.session_state.view == "Landing":
-    render_landing_page()
-else:
-    render_workspace(llm_client)
+try:
+    llm_client = get_llm_client()
+    if st.session_state.view == "Landing":
+        render_landing_page()
+    else:
+        render_workspace(llm_client)
+except Exception as exc:
+    st.error(f"Application Error: {exc}")
+    st.exception(exc)
 
 st.markdown(
     '<div class="mc-disclaimer">⚕️ <strong>Medical Disclaimer:</strong> MediChateX provides educational health information only and is not a substitute for professional medical advice, diagnosis, or emergency care. • Developed by Nishant Raj</div>',
