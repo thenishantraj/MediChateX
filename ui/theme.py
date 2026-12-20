@@ -14,13 +14,100 @@ def get_clinical_css(theme: str = "Light") -> str:
     border = "#1B3B44" if dark else "#CCFBF1"
     teal = "#14B8A6" if dark else "#0D9488"
 
+    dark_widget_overrides = ""
+    if dark:
+        dark_widget_overrides = f"""
+        /* Fix Streamlit Dark Mode Widgets, Tabs, Buttons, Inputs & ChatInput */
+        h1, h2, h3, h4, h5, h6, p, span, label, li,
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stMarkdownContainer"] p,
+        [data-testid="stCaptionContainer"] {{
+            color: {text} !important;
+        }}
+        .mc-sub, [data-testid="stCaptionContainer"] {{
+            color: {muted} !important;
+        }}
+
+        /* Tabs */
+        button[data-baseweb="tab"] {{
+            color: {muted} !important;
+            background: transparent !important;
+        }}
+        button[data-baseweb="tab"][aria-selected="true"] {{
+            color: {teal} !important;
+            border-bottom-color: {teal} !important;
+        }}
+
+        /* Secondary & Primary Buttons */
+        .stButton > button[kind="secondary"],
+        .stDownloadButton > button {{
+            background-color: {surface} !important;
+            color: {text} !important;
+            border: 1px solid {border} !important;
+        }}
+        .stButton > button[kind="secondary"]:hover,
+        .stDownloadButton > button:hover {{
+            background-color: {surface_alt} !important;
+            border-color: {teal} !important;
+            color: {teal} !important;
+        }}
+        .stButton > button[kind="primary"] {{
+            background-color: #0D9488 !important;
+            color: #FFFFFF !important;
+            border: 1px solid #14B8A6 !important;
+        }}
+
+        /* Selectbox, Inputs, Textarea, NumberInput */
+        [data-baseweb="select"] > div,
+        [data-baseweb="input"] > div,
+        [data-baseweb="base-input"] > textarea,
+        .stTextInput input,
+        .stTextArea textarea,
+        .stNumberInput input {{
+            background-color: {surface} !important;
+            color: {text} !important;
+            border-color: {border} !important;
+        }}
+        [data-baseweb="popover"],
+        ul[role="listbox"],
+        ul[role="listbox"] li {{
+            background-color: {surface} !important;
+            color: {text} !important;
+        }}
+
+        /* Chat Input & Bottom Bar */
+        [data-testid="stBottom"],
+        [data-testid="stBottom"] > div {{
+            background-color: {bg} !important;
+        }}
+        [data-testid="stChatInput"],
+        [data-testid="stChatInput"] > div,
+        [data-testid="stChatInput"] textarea {{
+            background-color: {surface} !important;
+            color: {text} !important;
+            border-color: {border} !important;
+        }}
+        [data-testid="stChatInput"] textarea::placeholder {{
+            color: {muted} !important;
+        }}
+
+        /* Expanders, Forms & File Uploader */
+        [data-testid="stExpander"],
+        [data-testid="stForm"],
+        [data-testid="stFileUploader"] section {{
+            background-color: {surface} !important;
+            border-color: {border} !important;
+            color: {text} !important;
+        }}
+        """
+
     return f"""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
     html, body, .stApp {{
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        background-color: {bg};
+        background-color: {bg} !important;
         color: {text};
     }}
 
@@ -75,7 +162,7 @@ def get_clinical_css(theme: str = "Light") -> str:
 
     /* Clinical Hero */
     .mc-hero {{
-        background: linear-gradient(135deg, rgba(13, 148, 136, 0.14) 0%, rgba(16, 185, 129, 0.10) 100%);
+        background: linear-gradient(135deg, rgba(13, 148, 136, 0.16) 0%, rgba(16, 185, 129, 0.10) 100%);
         border: 1px solid {border};
         border-left: 6px solid {teal};
         border-radius: 18px;
@@ -142,12 +229,6 @@ def get_clinical_css(theme: str = "Light") -> str:
         margin-bottom: 10px;
     }}
 
-    .stTextInput input, .stTextArea textarea, .stSelectbox div[data-baseweb="select"] {{
-        background-color: {surface} !important;
-        color: {text} !important;
-        border-color: {border} !important;
-    }}
-
     .mc-disclaimer {{
         margin-top: 28px;
         padding: 12px 16px;
@@ -158,5 +239,6 @@ def get_clinical_css(theme: str = "Light") -> str:
         color: {muted};
         text-align: center;
     }}
+    {dark_widget_overrides}
     </style>
     """
